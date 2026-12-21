@@ -2,6 +2,8 @@
 
 Loads public NFL play-by-play and betting lines into DuckDB to ask: how accurate are point spreads, and when do they miss?
 
+I built this project with Claude Code, to learn the tool and teach myself along the way.
+
 **Status:** in progress. `models.games` covers every finished game since 1999, one row per game, with how far the spread missed. Play-by-play is loaded for 2024 only so far.
 
 ## Run it
