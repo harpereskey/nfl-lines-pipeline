@@ -23,9 +23,9 @@ CHECKS = {
     "games: missing spread, result or miss":
         """select count(*) from models.games
            where spread_line is null or result is null or spread_miss is null""",
-    "games: finished 2024 games left out":
+    "games: finished games left out":
         """select count(*) from raw.games r anti join models.games m using (game_id)
-           where r.season = 2024 and r.result is not null""",
+           where r.result is not null""",
 }
 
 

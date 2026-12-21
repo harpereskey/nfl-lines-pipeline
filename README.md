@@ -2,7 +2,7 @@
 
 Loads public NFL play-by-play and betting lines into DuckDB to ask: how accurate are point spreads, and when do they miss?
 
-**Status:** in progress. One season (2024) loads into raw tables and passes the data checks. The first model, `models.games`, has one row per game with how far the spread missed.
+**Status:** in progress. `models.games` covers every finished game since 1999, one row per game, with how far the spread missed. Play-by-play is loaded for 2024 only so far.
 
 ## Run it
 
@@ -13,6 +13,18 @@ python3 -m venv .venv
 .venv/bin/python ingest/profile_raw.py
 .venv/bin/python build_models.py
 ```
+
+## Findings
+
+**Spreads don't get more accurate as the season goes on.** Regular season games, 1999-2025:
+
+| Weeks | Games | Average miss (points) | Standard error |
+|---|---|---|---|
+| 1-6 | 2,433 | 10.26 | 0.17 |
+| 7-12 | 2,329 | 10.05 | 0.17 |
+| 13+ | 2,205 | 10.50 | 0.18 |
+
+In 2024 alone, the average miss fell from 10.3 to 9.1 points, but that didn't hold up across all seasons. Query: `analysis/season_phase.sql`.
 
 ## Data
 
