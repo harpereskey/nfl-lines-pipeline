@@ -4,6 +4,8 @@ Loads public NFL play-by-play and betting lines into DuckDB to ask: how accurate
 
 I built this project with Claude Code, to learn the tool and teach myself along the way.
 
+See the results on the [project site](https://harpereskey.github.io/nfl-point-spreads/).
+
 **Status:** in progress. `models.games` covers every finished game since 1999, one row per game, with how far the spread missed. Play-by-play is loaded for 2024 only so far.
 
 ## Run it
@@ -14,6 +16,7 @@ python3 -m venv .venv
 .venv/bin/python ingest/load_raw.py 2024
 .venv/bin/python ingest/profile_raw.py
 .venv/bin/python build_models.py
+.venv/bin/python run_sql.py analysis/season_phase.sql
 ```
 
 ## Findings
