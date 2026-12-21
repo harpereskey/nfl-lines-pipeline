@@ -20,9 +20,9 @@ CHECKS = {
         f"""select count(*) from (select * from raw.games where {LOADED} and result is not null) g
             anti join raw.plays p using (game_id)""",
     "finished games with no spread":
-        f"select count(*) from raw.games where {LOADED} and result is not null and spread_line is null",
+        "select count(*) from raw.games where result is not null and spread_line is null",
     "result is not home_score - away_score":
-        f"select count(*) from raw.games where {LOADED} and result <> home_score - away_score",
+        "select count(*) from raw.games where result is distinct from home_score - away_score",
     "last play's score differs from final score":
         """with last_play as (
                select game_id, arg_max(total_home_score, order_sequence) h,
