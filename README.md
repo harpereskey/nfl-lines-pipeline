@@ -2,7 +2,7 @@
 
 Loads public NFL play-by-play and betting lines into DuckDB to ask: how accurate are point spreads, and when do they miss?
 
-**Status:** in progress. One season (2024) loads into raw tables and passes the data checks. The first model, one row per game, is written as a query but not yet saved as a table.
+**Status:** in progress. One season (2024) loads into raw tables and passes the data checks. The first model, `models.games`, has one row per game with how far the spread missed.
 
 ## Run it
 
@@ -11,7 +11,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python ingest/load_raw.py 2024
 .venv/bin/python ingest/profile_raw.py
-.venv/bin/python run_sql.py sql/games.sql
+.venv/bin/python build_models.py
 ```
 
 ## Data
